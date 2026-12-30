@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>角色 2 選 1 PK 戰</title>
+    <!-- 引入外部 CSS 檔案 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>galgame角色 2 選 1</h1>
+            <p id="status-text">點擊你更喜歡的角色！</p>
+            <div class="progress-info">
+                <span id="round-info">第 1 回合</span> | 
+                <span id="remaining-info">剩餘角色：0</span>
+            </div>
+        </header>
+
+        <!-- 對戰區 -->
+        <main id="battle-area" class="battle-area">
+            <div class="card" id="card-left" onclick="chooseCharacter(0)">
+                <div class="image-wrapper">
+                    <img id="img-left" src="" alt="左側角色">
+                </div>
+                <h2 id="name-left">角色 A</h2>
+            </div>
+
+            <div class="vs-badge">VS</div>
+
+            <div class="card" id="card-right" onclick="chooseCharacter(1)">
+                <div class="image-wrapper">
+                    <img id="img-right" src="" alt="右側角色">
+                </div>
+                <h2 id="name-right">角色 B</h2>
+            </div>
+        </main>
+
+        <!-- 冠軍結果區（預設隱藏） -->
+        <section id="result-area" class="result-area hidden">
+            <h2>🏆 最終冠軍 🏆</h2>
+            <div class="card winner-card">
+                <div class="image-wrapper">
+                    <img id="winner-img" src="" alt="冠軍角色">
+                </div>
+                <h2 id="winner-name">冠軍名稱</h2>
+            </div>
+            <button class="restart-btn" onclick="startGame()">再玩一次</button>
+        </section>
+    </div>
+
+    <!-- 引入外部 JS 檔案 -->
+    <script src="script.js"></script>
+</body>
+</html>

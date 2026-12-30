@@ -1,0 +1,184 @@
+@charset "UTF-8";
+
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+    background: linear-gradient(160deg, #fff8fa 0%, #fdecef 55%, #fff5f8 100%);
+    color: #4a2e38;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1280px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+    color: #9e3d62;
+}
+
+#status-text {
+    color: #7c5664;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.progress-info {
+    font-size: 0.95rem;
+    color: #d45d8a;
+    font-weight: bold;
+}
+
+/* 對戰區塊排版 */
+.battle-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* 角色卡片 */
+.card {
+    background-color: #ffffff;
+    border: 2px solid #f6d5e2;
+    border-radius: 18px;
+    padding: 16px;
+    width: 440px;
+    max-width: 100%;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(214, 112, 150, 0.12);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #e87aa4;
+    box-shadow: 0 14px 30px rgba(224, 96, 145, 0.24);
+}
+
+.image-wrapper {
+    width: 100%;
+    height: 520px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #fff3f7;
+    border: 1px solid #fae3ec;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    color: #5a3442;
+}
+
+/* 中間的 VS 徽章 */
+.vs-badge {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #e05a8c;
+    background-color: #ffffff;
+    border: 2px solid #f4c8da;
+    border-radius: 999px;
+    padding: 10px 18px;
+    box-shadow: 0 6px 16px rgba(224, 90, 140, 0.16);
+}
+
+/* 冠軍結果區 */
+.result-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.result-area h2 {
+    color: #b83b6b;
+}
+
+.winner-card {
+    cursor: default;
+    border-color: #f08cb2;
+    background: linear-gradient(180deg, #ffffff 0%, #fff7fa 100%);
+    box-shadow: 0 12px 34px rgba(232, 108, 156, 0.28);
+}
+
+.winner-card:hover {
+    transform: none;
+}
+
+.restart-btn {
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(135deg, #f284ad 0%, #dc5a8a 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(220, 90, 138, 0.28);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.restart-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
+/* 隱藏用 class */
+.hidden {
+    display: none;
+}
+
+/* 手機版響應式調整 */
+@media (max-width: 768px) {
+    .battle-area {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .image-wrapper {
+        height: 380px;
+    }
+
+    .vs-badge {
+        font-size: 1.4rem;
+        padding: 6px 14px;
+    }
+}
