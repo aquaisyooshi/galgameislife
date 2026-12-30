@@ -39,10 +39,12 @@ const characters = [
     // 想新增更多角色，照上面格式複製貼上即可，記得加逗號！
 ];
 
+
 let currentPool = [];   // 本回合等待上場的角色
 let nextRoundPool = []; // 晉級下一回合的角色
 let currentPair = [];   // 目前畫面上正在 PK 的兩位角色
 let roundNumber = 1;
+let selectedSize = 0;   // 使用者選擇的幾強（0 代表全部）
 
 // 隨機洗牌函式
 function shuffle(array) {
@@ -54,19 +56,59 @@ function shuffle(array) {
     return arr;
 }
 
+// 顯示選擇幾強的畫面
+function showSetup() {
+    document.getElementById("setup-area").classList.remove("hidden");
+    document.getElementById("battle-area").classList.add("hidden");
+    document.getElementById("result-area").classList.add("hidden");
+    document.getElementById("progress-info").classList.add("hidden");
+    document.getElementById("status-text").textContent = "請選擇這場對決要取幾強！";
+
+    const total = characters.length;
+    document.getElementById("total-count-text").textContent = `目前共有 ${total} 位角色`;
+
+    const optionsContainer = document.getElementById("bracket-options");
+    optionsContainer.innerHTML = "";
+
+    // 常見賽制選項（你可以自己增減數字，例如加上 64）
+    const sizes = [4, 8, 16, 32];
+
+    sizes.forEach((size) => {
+        const btn = document.createElement("button");
+        btn.className = "bracket-btn";
+        btn.textContent = `${size} 強`;
+        btn.disabled = total < size;
+        btn.onclick = () => startGame(size);
+        optionsContainer.appendChild(btn);
+    });
+
+    // 永遠提供「全部角色」選項
+    const allBtn = document.createElement("button");
+    allBtn.className = "bracket-btn";
+    allBtn.textContent = `全部 (${total} 人)`;
+    allBtn.disabled = total < 2;
+    allBtn.onclick = () => startGame(total);
+    optionsContainer.appendChild(allBtn);
+}
+
 // 開始／重新開始遊戲
-function startGame() {
+function startGame(size) {
     if (characters.length < 2) {
         alert("請至少在 script.js 中放入 2 個角色！");
         return;
     }
 
-    currentPool = shuffle(characters);
+    selectedSize = size || characters.length;
+
+    // 先洗牌，再取出對應數量（例如 8 強就隨機抽 8 個）
+    currentPool = shuffle(characters).slice(0, selectedSize);
     nextRoundPool = [];
     roundNumber = 1;
 
+    document.getElementById("setup-area").classList.add("hidden");
     document.getElementById("battle-area").classList.remove("hidden");
     document.getElementById("result-area").classList.add("hidden");
+    document.getElementById("progress-info").classList.remove("hidden");
     document.getElementById("status-text").textContent = "點擊你更喜歡的角色！";
 
     loadNextMatch();
@@ -74,36 +116,29 @@ function startGame() {
 
 // 載入下一場對決
 function loadNextMatch() {
-    // 如果本回合只剩 1 人或 0 人，進行結算或換下一回合
     if (currentPool.length < 2) {
-        // 如果本回合還有 1 人輪空，直接晉級
         if (currentPool.length === 1) {
             nextRoundPool.push(currentPool.pop());
         }
 
-        // 如果晉級名單只剩 1 人，代表選出冠軍了！
         if (nextRoundPool.length === 1) {
             showWinner(nextRoundPool[0]);
             return;
         }
 
-        // 否則進入下一回合
         currentPool = shuffle(nextRoundPool);
         nextRoundPool = [];
         roundNumber++;
     }
 
-    // 從池子抽出兩位角色
     currentPair = [currentPool.pop(), currentPool.pop()];
 
-    // 更新畫面
     document.getElementById("img-left").src = currentPair[0].image;
     document.getElementById("name-left").textContent = currentPair[0].name;
 
     document.getElementById("img-right").src = currentPair[1].image;
     document.getElementById("name-right").textContent = currentPair[1].name;
 
-    // 更新進度資訊
     const totalRemaining = currentPool.length + nextRoundPool.length + 2;
     document.getElementById("round-info").textContent = `第 ${roundNumber} 回合`;
     document.getElementById("remaining-info").textContent = `剩餘角色：${totalRemaining}`;
@@ -127,5 +162,5 @@ function showWinner(champion) {
     document.getElementById("remaining-info").textContent = "剩餘角色：1";
 }
 
-// 網頁載入完成後自動開始
-window.addEventListener("DOMContentLoaded", startGame);
+// 網頁載入完成後先顯示選擇幾強畫面
+window.addEventListener("DOMContentLoaded", showSetup);
